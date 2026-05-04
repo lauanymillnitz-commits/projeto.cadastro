@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ranking Escolar - Sistema de Alunos</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- TELA INICIAL -->
+        <div id="loginPanel" class="panel active">
+            <div class="card">
+                <h2>🏫 Sistema de Ranking Escolar</h2>
+                <p style="margin-bottom: 20px;">Escolha uma opção para continuar</p>
+                <button id="btnShowAdminLogin" class="btn-primary">👨‍💼 Área Administrativa</button>
+                <button id="btnShowStudentPanel" class="btn-secondary">📚 Área do Aluno</button>
+            </div>
+        </div>
+
+        <!-- LOGIN ADMIN -->
+        <div id="adminLoginPanel" class="panel">
+            <div class="card">
+                <div class="header-actions">
+                    <h2>🔐 Login Administrativo</h2>
+                    <button id="btnBackFromAdminLogin" class="logout-btn">Voltar</button>
+                </div>
+                <p>Digite a senha para acessar o painel de controle</p>
+                <input type="password" id="adminPassword" placeholder="Senha do Administrador">
+                <button id="btnLoginAdmin" class="btn-primary">Entrar como Admin</button>
+            </div>
+        </div>
+
+        <!-- PAINEL ADMIN -->
+        <div id="adminDashboard" class="panel">
+            <div class="card">
+                <div class="header-actions">
+                    <h2>👨‍🏫 Painel do Administrador</h2>
+                    <button id="btnLogoutAdmin" class="logout-btn">Sair</button>
+                </div>
+                
+                <!-- Filtro por período -->
+                <div class="filter-section">
+                    <h3>📅 Visualizar por Período</h3>
+                    <div class="form-row">
+                        <input type="month" id="filterMonth" class="month-input">
+                        <button id="btnFilterMonth">Filtrar por Mês</button>
+                        <button id="btnShowAll">Mostrar Todos</button>
+                    </div>
+                    <div id="periodInfo" class="period-info"></div>
+                </div>
+
+                <!-- Formulário de cadastro -->
+                <div class="form-section">
+                    <h3>➕ Cadastrar/Editar Aluno</h3>
+                    <div class="form-row">
+                        <input type="text" id="adminNome" placeholder="Nome completo">
+                        <input type="text" id="adminTurma" placeholder="Turma">
+                        <input type="number" id="adminTempo" placeholder="Tempo (segundos)" step="0.01">
+                        <input type="date" id="adminData">
+                        <button id="btnCreateAluno">Salvar Aluno</button>
+                    </div>
+                </div>
+
+                <!-- Lista de alunos -->
+                <div class="list-section">
+                    <h3>📋 Alunos Cadastrados <span id="studentCount"></span></h3>
+                    <div id="adminStudentsList" class="students-list">
+                        <div class="loading">Carregando alunos...</div>
+                    </div>
+                </div>
+
+                <!-- Gráfico -->
+                <div class="chart-section">
+                    <h3>🏆 Ranking Geral - Os Mais Rápidos</h3>
+                    <canvas id="rankingChart" width="400" height="250"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- ÁREA DO ALUNO -->
+        <div id="studentArea" class="panel">
+            <div class="card">
+                <div class="header-actions">
+                    <h2>📝 Área do Aluno</h2>
+                    <button id="btnBackFromStudent" class="logout-btn">Voltar</button>
+                </div>
+                
+                <!-- Cadastro com foto -->
+                <div class="form-section">
+                    <h3>📸 Seu Cadastro</h3>
+                    <div class="student-photo-area">
+                        <div class="photo-preview" id="photoPreview">
+                            <img id="studentPhotoImg" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Crect width='150' height='150' fill='%23cccccc'/%3E%3Ctext x='75' y='85' font-size='14' text-anchor='middle' fill='%23666'%3EFoto%3C/text%3E%3C/svg%3E" alt="Sua foto">
+                        </div>
+                        <div class="photo-input-area">
+                            <input type="file" id="studentPhoto" accept="image/*">
+                            <small>Clique para adicionar sua foto</small>
+                        </div>
+                    </div>
+                    
+                    <input type="text" id="studentNome" placeholder="Seu nome completo">
+                    <input type="text" id="studentTurma" placeholder="Sua turma">
+                    <input type="number" id="studentTempo" placeholder="Tempo (segundos)" step="0.01">
+                    <input type="date" id="studentData">
+                    <button id="btnStudentRegister">Cadastrar / Atualizar meu desempenho</button>
+                </div>
+                
+                <div id="studentMessage" class="message"></div>
+                
+                <!-- Ranking da Turma -->
+                <hr>
+                <h3>🏆 Ranking da Minha Turma</h3>
+                <div id="classRankingList" class="ranking-list">
+                    <div class="loading">Carregando...</div>
+                </div>
+                
+                <!-- Ranking Geral -->
+                <h3>📊 Ranking Geral da Escola</h3>
+                <div id="studentRankingList" class="ranking-list">
+                    <div class="loading">Carregando...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="firebase.js"></script>
+    <script src="crud.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
